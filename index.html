@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0d1117">
+  <title>NALDO GRAFIC - Vectorizador Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <!-- Motor de vectorización matemática de alta precisión -->
+  <script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.min.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo-badge">NG</span>
+      <div>
+        <h1>NALDO GRAFIC</h1>
+        <p>Vectorizador HD & DTF</p>
+      </div>
+    </div>
+    <button id="btnReset" class="btn-icon" title="Reiniciar">↺</button>
+  </header>
+
+  <main class="workspace">
+    <!-- Visor Interactivo con Zoom -->
+    <section class="viewport-container" id="viewport">
+      <div class="checkerboard-bg" id="canvasStage">
+        <div id="placeholderMsg" class="placeholder">
+          <span>📐</span>
+          <p>Sube una imagen para comenzar</p>
+        </div>
+        <canvas id="workCanvas" style="display:none;"></canvas>
+        <div id="svgContainer" style="display:none;"></div>
+      </div>
+
+      <!-- Controles flotantes de Zoom -->
+      <div class="zoom-bar">
+        <button id="zoomOut">−</button>
+        <span id="zoomLevel">100%</span>
+        <button id="zoomIn">+</button>
+        <button id="zoomFit">Ajustar</button>
+      </div>
+    </section>
+
+    <!-- Panel de Controles -->
+    <section class="controls-panel">
+      
+      <!-- 1. Subir Imagen -->
+      <div class="control-group">
+        <label for="fileInput" class="btn-upload">
+          📁 Subir Imagen (PNG, JPG, WEBP)
+        </label>
+        <input type="file" id="fileInput" accept="image/*">
+      </div>
+
+      <!-- 2. Tamaño Exacto en Centímetros (300 DPI) -->
+      <div class="control-group card">
+        <h3>📏 Tamaño de Salida (300 DPI)</h3>
+        <div class="dimensions-grid">
+          <div class="input-box">
+            <label>Ancho (cm)</label>
+            <input type="number" id="widthCm" step="0.1" min="0.5" max="150" value="10">
+          </div>
+          <button id="lockRatio" class="btn-lock active" title="Bloquear proporción">🔗</button>
+          <div class="input-box">
+            <label>Alto (cm)</label>
+            <input type="number" id="heightCm" step="0.1" min="0.5" max="150" value="10">
+          </div>
+        </div>
+        <small id="pxReadout" class="info-text">Resolución: 1181 × 1181 px</small>
+      </div>
+
+      <!-- 3. Eliminar Fondo (Opcional) -->
+      <div class="control-group card">
+        <div class="toggle-header">
+          <h3>✂️ Eliminar Fondo (Opcional)</h3>
+          <label class="switch">
+            <input type="checkbox" id="toggleBgRemove">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="bgControls" class="sub-controls disabled">
+          <div class="row-between">
+            <span>Tolerancia de color: <b id="tolVal">35</b></span>
+            <button id="btnPickColor" class="btn-small">🎯 Tocar fondo</button>
+          </div>
+          <input type="range" id="bgTolerance" min="5" max="120" value="35">
+        </div>
+      </div>
+
+      <!-- 4. Ajustes de Vectorización Perfecta -->
+      <div class="control-group card">
+        <h3>✒️ Precisión del Vector</h3>
+        <div class="dimensions-grid">
+          <div class="input-box">
+            <label>Colores</label>
+            <select id="colorCount">
+              <option value="2">2 (Blanco y Negro / Logo)</option>
+              <option value="4">4 Colores</option>
+              <option value="8" selected>8 Colores (Estándar)</option>
+              <option value="16">16 Colores (Detalle)</option>
+              <option value="32">32 Colores (Full)</option>
+            </select>
+          </div>
+          <div class="input-box">
+            <label>Suavizado</label>
+            <select id="smoothLevel">
+              <option value="0.5">Ultra Fino (Sin errores)</option>
+              <option value="1" selected>Equilibrado</option>
+              <option value="2">Curvas Suaves</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnVectorize" class="btn-primary" disabled>
+          ⚡ VECTORIZAR AHORA
+        </button>
+      </div>
+
+      <!-- 5. Descargar y Guardar en Galería -->
+      <div class="control-group download-grid">
+        <button id="btnDownloadSvg" class="btn-success" disabled>
+          💾 Guardar SVG (Vector)
+        </button>
+        <button id="btnDownloadPng" class="btn-secondary" disabled>
+          🖼️ Guardar en Galería (PNG)
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="loader" class="loader-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Procesando trazos vectoriales...</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
